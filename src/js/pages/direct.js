@@ -62,25 +62,49 @@ const memCache = {
   msgs:   new Map(), // chatId → { data, ts }
 
   setPhoto(uid, url) {
-    this.photos.set(uid, url);
-    try { localStorage.setItem(`up_${uid}`, url); } catch (_) {}
+    const entry = { v: url, ts: Date.now() };
+    this.photos.set(uid, entry);
+    try { localStorage.setItem(`up_${uid}`, JSON.stringify(entry)); } catch (_) {}
   },
   getPhoto(uid) {
-    if (this.photos.has(uid)) return this.photos.get(uid);
-    const c = localStorage.getItem(`up_${uid}`);
-    if (c) { this.photos.set(uid, c); return c; }
+    // Retorna o valor mesmo se estiver "vencido" (fresh check é feito à parte),
+    // pra sempre termos algo pra exibir instantaneamente.
+    if (this.photos.has(uid)) return this.photos.get(uid).v;
+    try {
+      const raw = localStorage.getItem(`up_${uid}`);
+      if (raw) {
+        const p = JSON.parse(raw);
+        this.photos.set(uid, p);
+        return p.v;
+      }
+    } catch (_) {}
     return null;
+  },
+  isPhotoFresh(uid) {
+    const e = this.photos.get(uid);
+    return !!e && (Date.now() - e.ts < CACHE_TTL.users);
   },
 
   setName(uid, name) {
-    this.names.set(uid, name);
-    try { localStorage.setItem(`un_${uid}`, name); } catch (_) {}
+    const entry = { v: name, ts: Date.now() };
+    this.names.set(uid, entry);
+    try { localStorage.setItem(`un_${uid}`, JSON.stringify(entry)); } catch (_) {}
   },
   getName(uid) {
-    if (this.names.has(uid)) return this.names.get(uid);
-    const c = localStorage.getItem(`un_${uid}`);
-    if (c) { this.names.set(uid, c); return c; }
+    if (this.names.has(uid)) return this.names.get(uid).v;
+    try {
+      const raw = localStorage.getItem(`un_${uid}`);
+      if (raw) {
+        const p = JSON.parse(raw);
+        this.names.set(uid, p);
+        return p.v;
+      }
+    } catch (_) {}
     return null;
+  },
+  isNameFresh(uid) {
+    const e = this.names.get(uid);
+    return !!e && (Date.now() - e.ts < CACHE_TTL.users);
   },
 
   setMsgs(chatId, arr) {
@@ -333,7 +357,10 @@ async function carregarConversas(filtrarTermo = "") {
         lastMessageRead:   cd.lastMessageRead   ?? true,
       });
 
-      if (!memCache.getName(friendId) || !memCache.getPhoto(friendId)) {
+      // Dispara revalidação sempre que não houver cache OU o cache estiver
+      // vencido (TTL de users), mesmo que já exista algo salvo.
+      if (!memCache.getName(friendId) || !memCache.getPhoto(friendId) ||
+          !memCache.isNameFresh(friendId) || !memCache.isPhotoFresh(friendId)) {
         fetchBg.push(buscarDadosUsuarioLazy(friendId));
       }
     }

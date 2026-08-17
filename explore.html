@@ -14,29 +14,32 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="screen-orientation" content="portrait">
   <meta name="x5-orientation" content="portrait">
+
+  <meta property="og:site_name" content="RealMe">
   <meta property="og:title" content="RealMe">
-  <meta property="og:description" content="Entre no RealMe ainda hoje e seja você mesmo!">
-  <meta property="og:url" content="https://maxgfortes.github.io/realme/PF.html">
-  <meta property="og:image" content="https://maxgfortes.github.io/realme/src/icon/share_icon.png">
+  <meta property="og:description" content="Conecte-se com amigos, conheça pessoas novas e compartilhe sua vida com as pessoas ao seu redor.">
+  <meta property="og:url" content="https://socialrealme.com">
+  <meta property="og:image" content="https://socialrealme.com/public/img/share-icon.png">
+  <meta property="og:image:alt" content="Logo e identidade visual do RealMe">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="https://i.postimg.cc/7PfNb8TT/share-icon.png">
+  <meta property="og:locale" content="pt_BR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RealMe">
+  <meta name="twitter:description" content="Conecte-se com amigos, conheça pessoas novas e compartilhe sua vida com quem importa no RealMe.">
+  <meta name="twitter:image" content="https://socialrealme.com/public/img/share-icon.png">
 </head>
 <body>
 
 <div class="search-area-mobile">
   <div class="search-box-mobile">
-    <input type="text" id="searchInput" placeholder="Pesquisar..."  spellcheck="false" autocomplete="off" />
-     <button type="button"></button>
+    <input type="text" id="searchInput" placeholder="Pesquisar..."  spellcheck="false" autocomplete="off"/>
   </div>
 </div>
 
 <ul id="searchResults"></ul>
 
 <div class="active-feed">
-  <div class="header-actives">
-    <h1>Atividades</h1>
-  </div> 
-  <div class="page-content-pc-container">
   <div class="activities">
     <div class="header-page">Atividades</div>
     <div class="act-filters">
@@ -46,7 +49,6 @@
       <div class="act-filter">Posts</div>
     </div>
     <div id="activities-section"></div>
-    </div>
   </div>
 </div>
 
@@ -70,7 +72,6 @@
   </div>
 </div>
 
-<script type="module" src="../src/js/pages/explore-activities.js"></script>
 <script type="module" src="../src/components/activities-render.js"></script>
 <script type="module" src="../src/js/pages/explore-search.js"></script>
 <script type="module" src="../src/modules/auth-verification.js"></script>

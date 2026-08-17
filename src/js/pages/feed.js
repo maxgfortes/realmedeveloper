@@ -583,7 +583,7 @@ async function updateLikedByFooter(postEl, postId) {
       const margem = index > 0 ? 'margin-left:-6px;' : '';
       return `<img src="${foto}" alt="Avatar" style="width:20px;height:20px;border-radius:50%;object-fit:cover;${margem}">`;
     }).join('');
-    fotosHTML = `<div style="display:flex;margin-right:4px;">${imagensHTML}</div>`;
+    fotosHTML = `<div style="display:flex;">${imagensHTML}</div>`;
   }
 
   let texto = '<span>Curtido por ';
@@ -770,12 +770,6 @@ function buildMediaHTML(postData) {
     <div class="post-carousel-dots">${pontos}</div>`;
 }
 
-function postTypeIcon(postData) {
-  if (postData.img && postData.img.trim()) {
-    return `<svg width="340" height="340" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg"><g filter="url(#filter0_d_4_100)"><rect x="18.7275" y="114.119" width="214.8" height="166.2" transform="rotate(-4 18.7275 114.119)" fill="#D9D9D9"/><rect x="18.7275" y="114.119" width="214.8" height="166.2" transform="rotate(-4 18.7275 114.119)" stroke="#4E4E4E" stroke-width="2.4"/></g><rect x="40.2495" y="129.455" width="174" height="132.6" transform="rotate(-4 40.2495 129.455)" fill="#676868"/><g filter="url(#filter1_d_4_100)"><rect x="96.1274" y="75.7188" width="214.8" height="166.2" transform="rotate(-4 96.1274 75.7188)" fill="#D9D9D9"/><rect x="96.1274" y="75.7188" width="214.8" height="166.2" transform="rotate(-4 96.1274 75.7188)" stroke="#4E4E4E" stroke-width="2.4"/></g><rect x="117.649" y="91.0548" width="174" height="132.6" transform="rotate(-4 117.649 91.0548)" fill="#B1B8C2"/><path fill-rule="evenodd" clip-rule="evenodd" d="M227.22 109.343C228.615 109.245 230.011 109.148 231.406 109.05C232.907 109.522 234.452 109.901 236.044 110.187C237.469 109.803 238.792 109.223 240.013 108.448C241.719 108.329 243.425 108.21 245.13 108.09C246.475 108.518 247.829 108.951 249.195 109.39C250.28 110.41 251.143 111.609 251.784 112.984C252.524 113.542 253.334 113.973 254.212 114.276C256.2 116.248 257.762 118.534 258.899 121.134C261.731 123.703 263.245 126.967 263.44 130.926C263.976 132.365 264.693 133.695 265.589 134.917C265.651 135.237 265.712 135.558 265.773 135.878C265.264 138.541 265.025 141.237 265.053 143.967C264.989 144.793 264.73 145.542 264.275 146.214C264.141 146.856 264.222 147.46 264.519 148.024C263.857 150.004 263.336 152.03 262.957 154.101C262.555 154.936 262.147 155.777 261.731 156.623C261.312 157.069 260.831 157.428 260.287 157.698C260.16 158.798 259.924 159.87 259.577 160.914C258.641 161.992 257.662 163.035 256.64 164.043C256.821 164.833 256.955 165.635 257.042 166.451C256.466 167.098 255.93 167.784 255.433 168.512C255.55 168.789 255.722 169.021 255.949 169.207C258.469 170.167 260.564 171.725 262.236 173.882C262.514 175.62 262.982 177.292 263.639 178.9C266.878 180.466 270.173 181.901 273.524 183.202C278.909 184.819 284.185 186.723 289.35 188.916C290.617 190.141 291.613 191.573 292.339 193.214C294.39 199.156 295.866 205.224 296.767 211.417C296.779 211.579 296.79 211.74 296.801 211.902C260.359 214.45 223.917 216.999 187.475 219.547C187.379 218.173 187.283 216.8 187.187 215.426C187.425 212.028 187.692 208.599 187.987 205.139C188.411 202.009 189.377 199.1 190.883 196.411C191.508 195.67 192.202 195.013 192.966 194.438C200.894 189.813 208.922 185.395 217.05 181.183C217.416 180.788 217.737 180.36 218.012 179.898C218.37 177.911 218.777 175.934 219.233 173.966C220.569 172.496 222.079 171.254 223.764 170.239C223.119 169.508 222.343 168.994 221.436 168.697C221.163 167.9 221.308 167.2 221.873 166.596C220.965 165.771 219.947 165.152 218.822 164.739C218.728 164.437 218.592 164.162 218.413 163.915C218.356 162.828 218.318 161.734 218.301 160.634C216.312 158.755 214.382 156.778 212.51 154.706C212.069 153.772 211.963 152.805 212.19 151.805C211.25 148.747 210.334 145.685 209.444 142.618C209.437 142.07 209.516 141.537 209.683 141.018C210.692 139.697 211.288 138.194 211.471 136.509C211.036 131.952 212.071 127.819 214.578 124.112C214.995 122.877 215.375 121.633 215.72 120.378C216.815 119.107 218.021 117.967 219.337 116.958C220.236 115.595 220.912 114.127 221.367 112.554C223.3 111.406 225.251 110.336 227.22 109.343Z" fill="#767D87"/><defs><filter id="filter0_d_4_100" x="15.0468" y="97.8543" width="233.232" height="188.14" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dy="2.4"/><feGaussianBlur stdDeviation="1.2"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/><feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_4_100"/><feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_4_100" result="shape"/></filter><filter id="filter1_d_4_100" x="92.4467" y="59.4543" width="233.232" height="188.14" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dy="2.4"/><feGaussianBlur stdDeviation="1.2"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/><feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_4_100"/><feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_4_100" result="shape"/></filter></defs></svg>`;
-  }
-  return `<svg width="340" height="340" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg"><g filter="url(#filter0_d_4_124)"><path d="M65.96 230.28C58.8024 230.28 53 224.478 53 217.32L53 90.9601C53 83.8025 58.8024 78 65.96 78L274.94 78C282.098 78 287.9 83.8024 287.9 90.96L287.9 217.32C287.9 224.478 282.098 230.28 274.94 230.28H162.016C159.335 230.28 156.72 231.112 154.531 232.66L98.8916 272.024C98.5379 272.274 98.2075 272.556 97.9045 272.865C92.7975 278.083 84.0626 273.262 85.7558 266.16L92.8826 236.267C93.6108 233.213 91.295 230.28 88.1551 230.28H65.96Z" fill="#D9D9D9"/><path d="M65.96 230.28C58.8024 230.28 53 224.478 53 217.32L53 90.9601C53 83.8025 58.8024 78 65.96 78L274.94 78C282.098 78 287.9 83.8024 287.9 90.96L287.9 217.32C287.9 224.478 282.098 230.28 274.94 230.28H162.016C159.335 230.28 156.72 231.112 154.531 232.66L98.8916 272.024C98.5379 272.274 98.2075 272.556 97.9045 272.865C92.7975 278.083 84.0626 273.262 85.7558 266.16L92.8826 236.267C93.6108 233.213 91.295 230.28 88.1551 230.28H65.96Z" stroke="#4E4E4E" stroke-width="3.24"/></g><rect x="80.5405" y="116.07" width="12.96" height="179.01" rx="1.62" transform="rotate(-90 80.5405 116.07)" fill="#B7B7B7"/><rect x="80.5405" y="116.07" width="12.96" height="179.01" rx="1.62" transform="rotate(-90 80.5405 116.07)" fill="#B7B7B7"/><rect x="80.5405" y="142.8" width="12.96" height="129.6" rx="1.62" transform="rotate(-90 80.5405 142.8)" fill="#B7B7B7"/><rect x="80.5405" y="169.53" width="12.96" height="162.81" rx="1.62" transform="rotate(-90 80.5405 169.53)" fill="#B7B7B7"/><rect x="80.5405" y="196.26" width="12.96" height="75.33" rx="1.62" transform="rotate(-90 80.5405 196.26)" fill="#B7B7B7"/><defs><filter id="filter0_d_4_124" x="48.1399" y="76.3801" width="244.62" height="206.789" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dy="3.24"/><feGaussianBlur stdDeviation="1.62"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/><feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_4_124"/><feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_4_124" result="shape"/></filter></defs></svg>`;
-}
 
 function initCarousel(postEl) {
   const carousel = postEl.querySelector('.post-carousel');
@@ -863,14 +857,6 @@ function initCarousel(postEl) {
     });
   });
 
-  carousel.addEventListener('dblclick', evento => {
-    evento.preventDefault();
-    animateHeartLike(carousel, evento);
-    const botaoLike = postEl.querySelector('.btn-like');
-    if (botaoLike) {
-      botaoLike.click();
-    }
-  });
 }
 
 function renderPost(postData, container) {
@@ -882,7 +868,7 @@ function renderPost(postData, container) {
 
   let sugeridoPorHTML = '';
   if (postData._feedTipo === 'amigoDosAmigos' && postData._sugeridoPor) {
-    sugeridoPorHTML = `<p class="post-sugerido-por"><i class="fas fa-user-friends"></i> Sugerido por <strong>${postData._sugeridoPor}</strong></p>`;
+    sugeridoPorHTML = `<p class="post-sugerido-por"><svg viewBox="0 0 24 24"><g><path d="M22.99 11.295l-6.986-2.13-.877-.326-.325-.88L12.67.975c-.092-.303-.372-.51-.688-.51-.316 0-.596.207-.688.51l-2.392 7.84-1.774.657-6.148 1.82c-.306.092-.515.372-.515.69 0 .32.21.6.515.69l7.956 2.358 2.356 7.956c.09.306.37.515.69.515.32 0 .6-.21.69-.514l1.822-6.15.656-1.773 7.84-2.392c.303-.09.51-.37.51-.687 0-.316-.207-.596-.51-.688z" fill="#794BC4"></path></g></svg> Sugerido por <strong>${postData._sugeridoPor}</strong></p>`;
   }
 
   const postEl = document.createElement('div');
@@ -892,14 +878,13 @@ function renderPost(postData, container) {
   postEl.innerHTML = `
     <div class="post-header">
       <div class="user-info">
-        <img src="${DEFAULT_AVATAR}" alt="Avatar do usuário" class="avatar" onerror="this.src='${DEFAULT_AVATAR}'">
+        <img src="${DEFAULT_AVATAR}" alt="Foto do usuário" class="avatar" onerror="this.src='${DEFAULT_AVATAR}'">
         <div class="user-meta">
           <span class="user-name-link" data-username="${postData.creatorid}"></span>
-          <small class="post-date-mobile">${formatRelativeDate(postData.create)}</small>
+          <small class="post-date">${formatRelativeDate(postData.create)}</small>
         </div>
       </div>
       <div class="left-space-options">
-        <div class="post-icon">${postTypeIcon(postData)}</div>
         <div class="more-options">
           <button class="more-options-button"><i class="fas fa-ellipsis-h"></i></button>
         </div>
@@ -916,7 +901,6 @@ function renderPost(postData, container) {
           </button>
           <button class="btn-comment" data-username="${postData.creatorid}" data-id="${postData.postid}">
             <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122.97 122.88"><path d="M61.44,0a61.46,61.46,0,0,1,54.91,89l6.44,25.74a5.83,5.83,0,0,1-7.25,7L91.62,115A61.43,61.43,0,1,1,61.44,0ZM96.63,26.25a49.78,49.78,0,1,0-9,77.52A5.83,5.83,0,0,1,92.4,103L109,107.77l-4.5-18a5.86,5.86,0,0,1,.51-4.34,49.06,49.06,0,0,0,4.62-11.58,50,50,0,0,0-13-47.62Z"/></svg>
-            <p>Comentar</p>
             <span>${postData.comentarios || 0}</span>
           </button>
         </div>
@@ -933,6 +917,11 @@ function renderPost(postData, container) {
 
   container.appendChild(postEl);
   initCarousel(postEl);
+
+  const areaDeMidia = postEl.querySelector('.post-content');
+  if (areaDeMidia) {
+    ativarLikeComDoisCliques(areaDeMidia, postEl);
+  }
 
   const contadorComentarios = postEl.querySelector('.btn-comment span');
   if (contadorComentarios) {
@@ -1029,24 +1018,46 @@ function renderPost(postData, container) {
   });
 }
 
+function ativarLikeComDoisCliques(elemento, postEl) {
+  let ultimoClique = 0;
+
+  elemento.addEventListener('click', (evento) => {
+    const agora = Date.now();
+    const tempoEntreCliques = agora - ultimoClique;
+
+    if (tempoEntreCliques < 300 && tempoEntreCliques > 0) {
+      animateHeartLike(elemento, evento);
+
+      const botaoLike = postEl.querySelector('.btn-like');
+      if (botaoLike) {
+        botaoLike.click();
+      }
+
+      ultimoClique = 0;
+    } else {
+      ultimoClique = agora;
+    }
+  });
+}
+
 function animateHeartLike(carousel, evento) {
   const rect = carousel.getBoundingClientRect();
   const coracao = document.createElement('div');
-  coracao.innerHTML = '❤️';
+  coracao.innerHTML = `<svg aria-hidden="true" class="x1lliihq x1n2onr6 xxk16z8" fill="currentColor" height="60" role="img" viewBox="0 0 48 48" width="60"><path d="M34.6 3.1c-4.5 0-7.9 1.8-10.6 5.6-2.7-3.7-6.1-5.5-10.6-5.5C6 3.1 0 9.6 0 17.6c0 7.3 5.4 12 10.6 16.5.6.5 1.3 1.1 1.9 1.7l2.3 2c4.4 3.9 6.6 5.9 7.6 6.5.5.3 1.1.5 1.6.5s1.1-.2 1.6-.5c1-.6 2.8-2.2 7.8-6.8l2-1.8c.7-.6 1.3-1.2 2-1.7C42.7 29.6 48 25 48 17.6c0-8-6-14.5-13.4-14.5z"></path></svg>`;
   const posicaoX = evento.clientX - rect.left;
   const posicaoY = evento.clientY - rect.top;
-  coracao.style.cssText = `position:absolute;left:${posicaoX}px;top:${posicaoY}px;pointer-events:none;font-size:50px;animation:floatHeart 1.5s ease-out forwards;z-index:1000;`;
+  coracao.style.cssText = `position:absolute;left:${posicaoX}px;top:${posicaoY}px;transform:translate(-50%,-50%);color:#ff3040;pointer-events:none;line-height:0;animation:floatHeart 1s ease-out forwards;z-index:1000;`;
 
   if (!document.getElementById('heart-animation-style')) {
     const estilo = document.createElement('style');
     estilo.id = 'heart-animation-style';
-    estilo.textContent = `@keyframes floatHeart{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-100px) scale(0.8)}}`;
+    estilo.textContent = `@keyframes floatHeart{0%{opacity:1;transform:translate(-50%,-50%) scale(0.3)}15%{transform:translate(-50%,-50%) scale(1.3)}30%{transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-150%) scale(1)}}`;
     document.head.appendChild(estilo);
   }
 
   carousel.style.position = 'relative';
   carousel.appendChild(coracao);
-  setTimeout(() => coracao.remove(), 1500);
+  setTimeout(() => coracao.remove(), 1000);
 }
 
 async function fetchFriends(uidDoUsuario) {
@@ -1571,7 +1582,6 @@ async function openCommentsModal(postId, creatorId) {
     <div class="mobile-comments-content">
       <div class="modal-comments-header">
         <div class="modal-grab"></div>
-        <div class="modal-info"><h3>Comentários</h3></div>
       </div>
       <div class="modal-comments-list-container">
         <div class="comments-list-mobile" data-post-id="${postId}"></div>

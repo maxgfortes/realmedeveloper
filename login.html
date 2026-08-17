@@ -2,7 +2,7 @@
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
   <title>RealMe</title>
   <link rel="icon" href="../public/img/icon.png" type="image/png" />
   <link rel="manifest" href="/manifest.json" />
@@ -17,15 +17,23 @@
   <link rel="apple-touch-icon" href="../public/img/icon.png" />
   <link rel="icon" href="./src/icon/icon.png" type="image/png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="../src/styles/root.css" />
-  <link rel="stylesheet" href="../src/styles/base.css" />
-  <link rel="stylesheet" href="../src/styles/login.css" />
+  <link rel="stylesheet" href="../src/styles/shared/root.css" />
+  <link rel="stylesheet" href="../src/styles/shared/base.css"/>
+  <link rel="stylesheet" href="../src/styles/pages/auth/login.css" />
+
+  <meta property="og:site_name" content="RealMe">
   <meta property="og:title" content="RealMe">
-  <meta property="og:description" content="Entre no RealMe ainda hoje e seja você mesmo!">
-  <meta property="og:url" content="https://maxgfortes.github.io/realme/PF.html">
-  <meta property="og:image" content="https://maxgfortes.github.io/realme/src/icon/share_icon.png">
+  <meta property="og:description" content="Conecte-se com amigos, conheça pessoas novas e compartilhe sua vida com as pessoas ao seu redor.">
+  <meta property="og:url" content="https://socialrealme.com">
+  <meta property="og:image" content="https://socialrealme.com/public/img/share-icon.png">
+  <meta property="og:image:alt" content="Logo e identidade visual do RealMe">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="https://i.postimg.cc/7PfNb8TT/share-icon.png">
+  <meta property="og:locale" content="pt_BR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RealMe">
+  <meta name="twitter:description" content="Conecte-se com amigos, conheça pessoas novas e compartilhe sua vida com quem importa no RealMe.">
+  <meta name="twitter:image" content="https://socialrealme.com/public/img/share-icon.png">
 </head>
 <body>
 
@@ -49,18 +57,20 @@
             <input type="password" id="passwordlog" name="senha" placeholder="Senha" required autocomplete="off" autofocus="off"/>
           </div>
         </div>
+        <div class="error-message" style="display:none;color:#ff4d4d;font-size:.85rem;margin:6px 0;"></div>
+        <div class="success-message" style="display:none;color:#51cf66;font-size:.85rem;margin:6px 0;"></div>
         <div class="btn-area">
           <button  type="submit">Entrar</button>
         </div>
       </form>
     </div>
     <div class="more">
-      <div class="forgot-password"><button>esqueceu a senha?</button></div>
+      <div class="forgot-password"><button id="forgetPassword">esqueceu a senha?</button></div>
       <div class="alert1">Ainda não tem conta? <a href="register.html">Criar Conta</a></div>
     </div>
   </div>
 </div>
 
 </body>
-<script type="module" src="/src/js/pages/signup.js"></script>
+<script type="module" src="/src/services/authService.js"></script>
 </html>

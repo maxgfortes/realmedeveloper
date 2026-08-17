@@ -6,7 +6,7 @@ function createPcAlert() {
       @media (min-width: 901px) {
         .pc-alert {
           display: flex;
-          background-color: #0f0f0fc2;
+          background-color: #0f0f0f;
           height: 100vh;
           width: 100%;
           position: fixed;
@@ -19,9 +19,10 @@ function createPcAlert() {
           background-repeat: no-repeat;
           background-size: cover;
           top: 0;
+          left: 0;
           pointer-events: all;
         }
-        .pc-alert-logo { font-size: 2em; font-weight: bold; color: #fff; font-family: Arial, Helvetica, sans-serif; }
+        .pc-alert-logo { font-size: 2.2em; font-weight: bold; color: #fff; font-family: Arial, Helvetica, sans-serif; }
         .logo-area { padding-bottom: 30px; }
         .pc-alert-subtitle { font-size: 1em; color: #aaa; }
         .pc-alert-title { font-size: 1.2em; font-weight: bold; color: #fff; }

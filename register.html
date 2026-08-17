@@ -2,7 +2,7 @@
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
   <title>RealMe</title>
   <link rel="icon" href="./src/icon/icon.png" type="image/png" />
   <link rel="manifest" href="/manifest.json" />
@@ -11,17 +11,25 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="./src/icon/icon.png" />
-  <link rel="stylesheet" href="../src/styles/register.css" />
-  <link rel="stylesheet" href="../src/styles/root.css" />
-  <link rel="stylesheet" href="../src/styles/base.css"/>
+  <link rel="stylesheet" href="../src/styles/pages/auth/register.css" />
+  <link rel="stylesheet" href="../src/styles/shared/root.css" />
+  <link rel="stylesheet" href="../src/styles/shared/base.css"/>
   <meta name="screen-orientation" content="portrait">
   <meta name="x5-orientation" content="portrait">
+
+  <meta property="og:site_name" content="RealMe">
   <meta property="og:title" content="RealMe">
-  <meta property="og:description" content="Entre no RealMe ainda hoje e seja você mesmo!">
-  <meta property="og:url" content="https://maxgfortes.github.io/realme/PF.html">
-  <meta property="og:image" content="https://maxgfortes.github.io/realme/src/icon/share_icon.png">
+  <meta property="og:description" content="Conecte-se com amigos, conheça pessoas novas e compartilhe sua vida com as pessoas ao seu redor.">
+  <meta property="og:url" content="https://socialrealme.com">
+  <meta property="og:image" content="https://socialrealme.com/public/img/share-icon.png">
+  <meta property="og:image:alt" content="Logo e identidade visual do RealMe">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="https://i.postimg.cc/7PfNb8TT/share-icon.png">
+  <meta property="og:locale" content="pt_BR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RealMe">
+  <meta name="twitter:description" content="Conecte-se com amigos, conheça pessoas novas e compartilhe sua vida com quem importa no RealMe.">
+  <meta name="twitter:image" content="https://socialrealme.com/public/img/share-icon.png">
 </head>
 <body>
 
@@ -82,7 +90,6 @@
               <option value="" disabled selected>Selecione o gênero</option>
               <option value="masculino">Masculino</option>
               <option value="feminino">Feminino</option>
-              <option value="prefiro_nao_dizer">Prefiro não dizer</option>
             </select>
           </div>
         </div>
@@ -98,85 +105,5 @@
   </form>
 
 </body>
-
-<style>
-  .field-error {
-    color: #ff4d4d;
-    font-size: 0.78rem;
-    margin-top: 4px;
-    display: none;
-  }
-  .input input.invalid {
-    border-color: #ff4d4d !important;
-    outline-color: #ff4d4d !important;
-  }
-</style>
-<script>
-  function showError(inputEl, errorEl, msg) {
-    inputEl.classList.add('invalid');
-    errorEl.textContent = msg;
-    errorEl.style.display = 'block';
-  }
-
-  function clearError(inputEl, errorEl) {
-    inputEl.classList.remove('invalid');
-    errorEl.style.display = 'none';
-  }
-
-  const emailInput = document.getElementById('email');
-  const senhaInput = document.getElementById('senha');
-
-  const emailError = document.createElement('span');
-  emailError.className = 'field-error';
-  emailInput.parentNode.appendChild(emailError);
-
-  const senhaError = document.createElement('span');
-  senhaError.className = 'field-error';
-  senhaInput.parentNode.appendChild(senhaError);
-
-  emailInput.addEventListener('input', () => clearError(emailInput, emailError));
-  senhaInput.addEventListener('input', () => clearError(senhaInput, senhaError));
-
-  document.getElementById('continuar-btn').addEventListener('click', (e) => {
-    e.preventDefault();
-
-    const email = emailInput.value.trim();
-    const senha = senhaInput.value;
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    let hasError = false;
-
-    if (!email) {
-      showError(emailInput, emailError, 'O e-mail é obrigatório.');
-      hasError = true;
-    } else if (!emailRegex.test(email)) {
-      showError(emailInput, emailError, 'Digite um e-mail válido.');
-      hasError = true;
-    } else {
-      clearError(emailInput, emailError);
-    }
-
-    if (!senha) {
-      showError(senhaInput, senhaError, 'A senha é obrigatória.');
-      hasError = true;
-    } else if (senha.length < 6) {
-      showError(senhaInput, senhaError, 'A senha deve ter pelo menos 6 caracteres.');
-      hasError = true;
-    } else {
-      clearError(senhaInput, senhaError);
-    }
-
-    if (!hasError) {
-      document.querySelector('.step1').classList.add('hidden');
-      document.querySelector('.step2').classList.add('visible');
-    }
-  });
-
-  document.getElementById('voltar-btn').addEventListener('click', (e) => {
-    e.preventDefault();
-    document.querySelector('.step1').classList.remove('hidden');
-    document.querySelector('.step2').classList.remove('visible');
-  });
-</script>
+<script type="module" src="/src/services/authService.js"></script>
 </html>
-

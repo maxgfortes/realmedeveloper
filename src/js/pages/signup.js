@@ -65,9 +65,12 @@ function showLoading(show, loadingText = "Processando...") {
 
 /* ================= VALIDAÇÕES ================= */
 
-const validarEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
-const validarUsername = u => /^[a-z0-9_]{3,20}$/.test(u);
-const validarSenha = s => s.length >= 6;
+const validarEmail = e => /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
+const validarNome = nome => /^[A-Za-zÀ-ÿ]+(?: [A-Za-zÀ-ÿ]+)*$/.test(nome.trim()) && nome.trim().length >= 3;
+const validarSobrenome = sobrenome => /^[A-Za-zÀ-ÿ]+(?: [A-Za-zÀ-ÿ]+)*$/.test(sobrenome.trim()) && sobrenome.trim().length >= 2;
+const validarUsername = u => /^(?=.{3,20}$)[a-z0-9_]+$/.test(u);
+const validarSenha = s => /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(s);
+
 const validarNascimento = d => {
   const n = new Date(d);
   const hoje = new Date();
@@ -128,28 +131,10 @@ async function criarContaSegura(event) {
       gender: genero,
       birthDate: Timestamp.fromDate(new Date(nascimento)),
       emailVerified: user.emailVerified,
-      provider: "password",
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
       lastLogin: serverTimestamp()
     });
-
-let fotoPadrao;
-
-if (genero === "feminino") {
-  fotoPadrao = "https://socialrealme.com/src/img/female-default.jpg";
-} else if (genero === "masculino") {
-  fotoPadrao = "https://socialrealme.com/src/img/default.jpg";
-} else {
-  fotoPadrao = "https://socialrealme.com/src/img/default.jpg";
-}
-
-await setDoc(
-  doc(db, "users", user.uid, "user-infos", "user-media"),
-  {
-    userphoto: fotoPadrao,
-  }
-);
 
     window.location.href = "feed.html";
 
@@ -160,7 +145,7 @@ await setDoc(
     if (err.code === 'auth/email-already-in-use') {
       msg = "Este email já está cadastrado.";
     } else if (err.code === 'auth/weak-password') {
-      msg = "A senha deve ter pelo menos 6 caracteres.";
+      msg = "A senha deve ter pelo menos 8 caracteres.";
     } else if (err.code === 'auth/invalid-email') {
       msg = "Email inválido.";
     }
@@ -203,7 +188,7 @@ async function loginUser(event) {
     if (err && err.code) {
       if (err.code === 'auth/user-not-found') msg = 'Usuário não encontrado.';
       else if (err.code === 'auth/wrong-password') msg = 'Senha incorreta.';
-      else if (err.code === 'auth/invalid-email') msg = 'Email inválido.';
+      else if (err.code === 'auth/invalid-email') msg = 'Não há nenhuma conta vinculada a esse email.';
       else if (err.code === 'auth/too-many-requests') msg = 'Muitas tentativas. Tente novamente mais tarde.';
     } else if (err && err.message) {
       msg = err.message;
